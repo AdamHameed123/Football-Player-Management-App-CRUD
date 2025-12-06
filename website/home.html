@@ -1,0 +1,48 @@
+<!DOCTYPE html> 
+<html>
+<head>
+    <title>Home</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='home.css') }}">
+</head>
+
+<body>
+    <html>
+    <body>
+        <h1>Football Club - Player Management</h1>
+        <form method="post" action="/add">
+            <input type="text" name="fullname" placeholder="Full Name">
+            <input type="text" name="dob" placeholder="Date of Birth">
+            <input type="text" name="position" placeholder="Position">
+            <input type="text" name="kitnumber" placeholder="Kit Number">
+            <input type="text" name="status" placeholder="Status">
+            <input type="submit" value="Add Player">
+        </form>
+        <h2>Players</h2>
+       <table border="5">
+    <tr>
+        <th>Full Name</th>
+        <th>Date of Birth</th>
+        <th>Position</th>
+        <th>Kit Number</th>
+        <th>Status</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for player in Footballers %}
+   <tr>
+    <form method="post" action="/update">
+        <td><input type="hidden" name="id" value="{{ player[0] }}">
+            <input type="text" name="fullname" value="{{ player[1] }}">
+        </td>
+        <td><input type="text" name="dob" value="{{ player[2] }}"></td>
+        <td><input type="text" name="position" value="{{ player[3] }}"></td>
+        <td><input type="text" name="kitnumber" value="{{ player[4] }}"></td>
+        <td><input type="text" name="status" value="{{ player[5] }}"></td>
+        <td>
+            <input type="submit" name="saveOrDelete" value="save">
+            <input type="submit" name="saveOrDelete" value="X">
+        </td>
+    </form>
+</tr>
+    {% endfor %}
+</table>
